@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>感恩节火鸡大作战</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ff7e5f, #feb47b);
+            min-height: 100vh;
+            font-family: 'Arial', sans-serif;
+        }
+        #gameCanvas {
+            border: 3px solid #8B4513;
+            border-radius: 10px;
+            background: #F5DEB3;
+            display: block;
+            margin: 0 auto;
+        }
+        .hide {
+            display: none !important;
+        }
+        .obstacle {
+            transition: all 0.1s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- 登录/注册界面 -->
+    <div id="authScreen" class="min-h-screen flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full">
+            <h1 class="text-4xl font-bold text-center text-orange-600 mb-6">🦃 感恩节火鸡大作战</h1>
+            <div class="flex mb-6">
+                <button id="loginTab" class="flex-1 py-2 text-center font-semibold text-orange-600 border-b-2 border-orange-600">登录</button>
+                <button id="registerTab" class="flex-1 py-2 text-center font-semibold text-gray-500 border-b-2 border-gray-200">注册</button>
+            </div>
+            
+            <!-- 登录表单 -->
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">用户名</label>
+                    <input type="text" id="loginUsername" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500" required>
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">密码</label>
+                    <input type="password" id="loginPassword" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500" required>
+                </div>
+                <button type="submit" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 rounded-lg transition">登录游戏</button>
+                <div id="loginError" class="text-red-500 text-center mt-2 hide"></div>
+            </form>
+
+            <!-- 注册表单 -->
+            <form id="registerForm" class="space-y-4 hide">
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">用户名</label>
+                    <input type="text" id="registerUsername" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500" required>
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">密码</label>
+                    <input type="password" id="registerPassword" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500" required>
+                </div>
+                <button type="submit" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 rounded-lg transition">注册账号</button>
+                <div id="registerError" class="text-red-500 text-center mt-2 hide"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 游戏主界面 -->
+    <div id="gameScreen" class="hide p-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex justify-between items-center mb-4 bg-white rounded-xl p-4 shadow-lg">
+                <div>
+                    <h2 class="text-2xl font-bold text-orange-600">🦃 欢迎, <span id="currentUsername"></span></h2>
+                    <p class="text-gray-600">最高分: <span id="highestScore">0</span></p>
+                </div>
+                <div class="text-center">
+                    <p class="text-3xl font-bold text-red-600" id="currentScore">0</p>
+                    <p class="text-gray-600">当前分数</p>
+                </div>
+                <div class="space-x-2">
+                    <button id="rankBtn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-semibold">排行榜</button>
+                    <button id="logoutBtn" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg font-semibold">退出登录</button>
+                </div>
+            </div>
+
+            <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+            <div class="mt-4 text-center">
+                <button id="startBtn" class="bg-green-600 hover:bg-green-700 text-white text-xl font-bold px-8 py-3 rounded-lg shadow-lg">开始游戏</button>
+                <p class="text-gray-700 mt-2">操作提示: 方向键 ← → 控制火鸡移动，躲避障碍物</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 排行榜弹窗 -->
+    <div id="rankModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hide">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-orange-600">🏆 排行榜</h2>
+                <button id="closeRankBtn" class="text-gray-500 hover:text-gray-700 text-xl">×</button>
+            </div>
+            <div id="rankList" class="space-y-2 max-h-96 overflow-y-auto">
+                <!-- 排行榜内容动态生成 -->
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
